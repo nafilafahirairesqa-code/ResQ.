@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResQ: Response to Quality Waste (AI Edition) - Tim Jagoan Neon</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            resq: {
+              forest: '#3A5A40',
+              dark: '#283F2D',
+              sage: '#588157',
+              light: '#A3B18A',
+              cream: '#F4F1EA',
+              card: '#FAF8F5',
+              terracotta: '#C86D51',
+              amber: '#D97706'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #E8E3D9;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar untuk frame mobile yang rapi */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A3B18A;
+      border-radius: 9999px;
+    }
+    .pwa-shadow {
+      box-shadow: 0 25px 60px -15px rgba(40, 63, 45, 0.28), 0 0 0 1px rgba(58, 90, 64, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start sm:py-6 px-0 sm:px-4 text-slate-800">
+
+  <!-- TOAST NOTIFICATION CONTAINER (Menggantikan alert()) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- MAIN PWA APP FRAME (Mobile-First Responsive Container) -->
+  <div class="w-full max-w-[460px] min-h-screen sm:min-h-[840px] sm:max-h-[92vh] bg-resq-cream sm:rounded-[2.25rem] pwa-shadow flex flex-col overflow-hidden relative border-0 sm:border-4 border-[#283F2D]">
+
+    <!-- TOP STATUS & BRAND HEADER -->
+    <header class="bg-resq-forest text-white px-5 pt-4 pb-3.5 shrink-0 z-20 shadow-md">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-resq-sage/80 border border-white/20 flex items-center justify-center shadow-inner">
+            <i data-lucide="sprout" class="w-5 h-5 text-amber-300"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-lg font-extrabold tracking-tight leading-none">
+                Res<span class="text-[#A3B18A]">Q</span>
+              </h1>
+              <span class="text-[10px] font-bold bg-amber-500/25 text-amber-200 border border-amber-300/30 px-2 py-0.5 rounded-full">
+                Palembang • AI
+              </span>
+            </div>
+            <p class="text-[10px] text-emerald-100/80 mt-0.5">Response to Quality Waste</p>
+          </div>
+        </div>
+
+        <!-- Poin Loyalitas & Info Tim -->
+        <div class="flex items-center gap-2">
+          <div class="bg-[#283F2D] border border-white/15 px-2.5 py-1 rounded-full flex items-center gap-1 text-xs font-bold text-amber-300">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span id="header-points">250</span>
+            <span class="text-[10px] font-medium text-emerald-100">Pts</span>
+          </div>
+          <button onclick="openTeamModal()" title="Profil Tim Jagoan Neon" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 transition cursor-pointer">
+            <i data-lucide="info" class="w-4 h-4 text-white"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ROLE SWITCHER (3 PERAN EKOSISTEM REAL-TIME) -->
+      <div class="bg-[#283F2D] p-1 rounded-2xl grid grid-cols-3 gap-1 border border-white/10">
+        <button id="role-btn-consumer" onclick="switchRole('consumer')" class="role-btn py-2 px-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer bg-resq-cream text-resq-forest shadow-sm">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+          <span>ResQ Save</span>
+        </button>
+        <button id="role-btn-merchant" onclick="switchRole('merchant')" class="role-btn py-2 px-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer text-emerald-100/80 hover:text-white">
+          <i data-lucide="store" class="w-3.5 h-3.5"></i>
+          <span>Mitra UMKM</span>
+        </button>
+        <button id="role-btn-recycler" onclick="switchRole('recycler')" class="role-btn py-2 px-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 transition-all cursor-pointer text-emerald-100/80 hover:text-white">
+          <i data-lucide="recycle" class="w-3.5 h-3.5"></i>
+          <span>ResQ Cycle</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE CONTENT VIEWPORT -->
+    <div id="app-viewport" class="flex-1 overflow-y-auto px-4 pt-4 pb-24 space-y-4">
+      <!-- Konten dinamis dirender melalui JavaScript sesuai Role & Tab aktif -->
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav id="bottom-nav" class="bg-white/95 backdrop-blur-md border-t border-stone-200/90 px-4 py-2 flex items-center justify-around shrink-0 z-20">
+      <!-- Tombol navigasi bawah disesuaikan otomatis per role -->
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- MODAL CHECKOUT & SIMULASI PEMBAYARAN QRIS SUNGGUHAN                 -->
+    <!-- =================================================================== -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-resq-cream w-full max-w-[440px] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-stone-300 max-h-[92vh] flex flex-col">
+        <!-- Modal Header -->
+        <div class="bg-resq-forest text-white px-5 py-4 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5 text-amber-300"></i>
+            <h3 class="font-bold text-sm">Checkout & Pembayaran QRIS</h3>
+          </div>
+          <button onclick="closeCheckoutModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div id="checkout-modal-body" class="p-5 overflow-y-auto space-y-4">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL PROFIL TIM JAGOAN NEON & PROPOSAL SUMMARY                     -->
+    <!-- =================================================================== -->
+    <div id="team-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-resq-cream w-full max-w-[420px] rounded-3xl overflow-hidden shadow-2xl border border-stone-300">
+        <div class="bg-resq-forest text-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-extrabold text-base">Tim "Jagoan Neon"</h3>
+            <p class="text-[11px] text-emerald-200">Business Plan Competition - ADF 2027</p>
+          </div>
+          <button onclick="closeTeamModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="p-5 space-y-4 text-xs">
+          <p class="text-slate-600 leading-relaxed">
+            <strong>ResQ (Response to Quality Waste)</strong> adalah platform ekonomi sirkular hulu-ke-hilir di <strong>Kota Palembang</strong> untuk menekan timbulan <em>food waste</em> (40,63% komposisi sampah nasional SIPSN) dengan dukungan <strong>AI Demand & Stock Forecasting</strong> serta <strong>AI Dynamic Pricing</strong>.
+          </p>
+          <div class="space-y-2">
+            <div class="bg-white p-3 rounded-xl border border-stone-200 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-slate-900">M. Rehan</p>
+                <p class="text-[11px] text-slate-500">NIM: 062540512865</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-resq-forest text-white font-bold text-[11px]">CEO</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-stone-200 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-slate-900">Nafila Fahira Iresqa</p>
+                <p class="text-[11px] text-slate-500">NIM: 062540512869</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-resq-sage text-white font-bold text-[11px]">COO</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-stone-200 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-slate-900">Felly Maidha Antamasi</p>
+                <p class="text-[11px] text-slate-500">NIM: 062540512862</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-resq-terracotta text-white font-bold text-[11px]">CFMO</span>
+            </div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-center font-bold text-resq-forest">
+            #SaveFoodSaveMoneySaveEarth
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: STATE, QRIS GENERATOR & 2 FITUR AI RESQ             -->
+  <!-- ===================================================================== -->
+  <script>
+    // --- 1. DATA STATE EKOSISTEM PALEMBANG ---
+    const state = {
+      activeRole: 'consumer', // 'consumer' | 'merchant' | 'recycler'
+      consumerSubTab: 'explore', // 'explore' | 'orders'
+      merchantSubTab: 'chart', // 'chart' | 'monitor' | 'input' | 'verify'
+      recyclerSubTab: 'scheduler', // 'scheduler' | 'impact'
+
+      // Filter Konsumen
+      selectedCluster: 'Semua',
+      selectedDiscount: 0,
+      searchQuery: '',
+      resqPoints: 250,
+
+      // Checkout State
+      checkoutItem: null,
+      checkoutMethod: 'Self-Pickup', // 'Self-Pickup' | 'Delivery'
+      qrisStep: 'review', // 'review' | 'qris_scan'
+
+      // --- STATE FITUR AI 1: AI Demand & Stock Forecasting ---
+      aiForecast: {
+        dayType: 'Hari Kerja',     // 'Hari Kerja' | 'Akhir Pekan'
+        weather: 'Cerah',          // 'Cerah' | 'Hujan'
+        campusSeason: 'Kuliah Normal' // 'Kuliah Normal' | 'Musim Ujian' | 'Libur Kampus'
+      },
+
+      // --- STATE FITUR AI 2: AI Dynamic Pricing ---
+      aiPricing: {
+        hoursLeft: '1.5',          // '3+' | '2' | '1.5' | '0.5'
+        category: 'Bakery & Kue',  // 'Bakery & Kue' | 'Makanan Siap Saji' | 'Buah & Sayur'
+        lastReason: '',
+        lastAppliedDiscount: null
+      },
+
+      // Katalog Local Surprise Bag (Klaster Palembang)
+      products: [
+        {
+          id: 'pkg-1',
+          merchant: 'Local Bakery Bukit Besar',
+          cluster: 'Bukit Besar',
+          distance: '0,5 km',
+          title: 'Surprise Bag Roti Manis & Pastry',
+          category: 'Bakery & Kue',
+          normalPrice: 30000,
+          discount: 50,
+          stock: 4,
+          pickupWindow: '20:30 - 21:30 WIB',
+          producedAt: 'Hari ini, 14:30 WIB',
+          bestBefore: 'Besok, 09:00 WIB',
+          condition: 'Bentuk sedikit tidak simetris, tekstur empuk, dikemas segel food-grade.',
+          rating: 4.9,
+          weightKg: 0.8,
+          emoji: '🥐'
+        },
+        {
+          id: 'pkg-2',
+          merchant: 'Pempek Cek Molek Demang',
+          cluster: 'Demang Lebar Daun',
+          distance: '1,1 km',
+          title: 'Surprise Bag Pempek Lenjer & Adaan',
+          category: 'Makanan Siap Saji',
+          normalPrice: 40000,
+          discount: 40,
+          stock: 3,
+          pickupWindow: '20:00 - 21:30 WIB',
+          producedAt: 'Hari ini, 15:00 WIB',
+          bestBefore: 'Hari ini, 23:59 WIB',
+          condition: 'Stok berlebih sore hari, cuko terpisah botol tersegel higienis.',
+          rating: 4.8,
+          weightKg: 1.0,
+          emoji: '🥟'
+        },
+        {
+          id: 'pkg-3',
+          merchant: 'Warung Kampus UIN Raden Fatah',
+          cluster: 'Kampus UIN Raden Fatah',
+          distance: '0,3 km',
+          title: 'Surprise Meal Box Ayam Bakar & Sayur',
+          category: 'Makanan Siap Saji',
+          normalPrice: 25000,
+          discount: 30,
+          stock: 6,
+          pickupWindow: '19:30 - 21:00 WIB',
+          producedAt: 'Hari ini, 16:00 WIB',
+          bestBefore: 'Hari ini, 22:30 WIB',
+          condition: 'Porsi lengkap dalam paper bowl ramah lingkungan, masih hangat.',
+          rating: 4.9,
+          weightKg: 0.7,
+          emoji: '🍱'
+        },
+        {
+          id: 'pkg-4',
+          merchant: 'Fresh Fruit & Salad Bukit Besar',
+          cluster: 'Bukit Besar',
+          distance: '0,8 km',
+          title: 'Paket Buah Potong & Sayur Segar',
+          category: 'Buah & Sayur',
+          normalPrice: 25000,
+          discount: 20,
+          stock: 5,
+          pickupWindow: '19:00 - 21:00 WIB',
+          producedAt: 'Hari ini, 13:00 WIB',
+          bestBefore: 'Besok, 17:00 WIB',
+          condition: 'Memar ringan pada kulit luar, daging buah segar & manis.',
+          rating: 4.7,
+          weightKg: 1.2,
+          emoji: '🥗'
+        }
+      ],
+
+      // Tiket Pesanan Konsumen
+      orders: [
+        {
+          id: 'ORD-9012',
+          title: 'Surprise Bag Roti Manis & Pastry',
+          merchant: 'Local Bakery Bukit Besar',
+          normalPrice: 30000,
+          paidPrice: 15000,
+          serviceFee: 1500,
+          deliveryFee: 0,
+          totalPaid: 16500,
+          method: 'Self-Pickup',
+          pickupWindow: '20:30 - 21:30 WIB',
+          pickupCode: 'RESQ-814',
+          status: 'Siap Diambil',
+          weightKg: 0.8,
+          rating: 0,
+          review: ''
+        }
+      ],
+
+      // Data Grafik Smart Waste Tracking UMKM (Senin - Sabtu)
+      dailyStats: [
+        { day: 'Mon', surplusKg: 12.5, wasteKg: 7.8 },
+        { day: 'Tue', surplusKg: 12.2, wasteKg: 11.0 },
+        { day: 'Wed', surplusKg: 16.5, wasteKg: 7.9 },
+        { day: 'Thu', surplusKg: 19.2, wasteKg: 14.1 },
+        { day: 'Fri', surplusKg: 10.4, wasteKg: 16.2 },
+        { day: 'Sat', surplusKg: 15.0, wasteKg: 8.1 }
+      ],
+
+      // Jadwal Logistik ResQ Cycle
+      cyclePickups: [
+        {
+          id: 'CYC-201',
+          merchant: 'Local Bakery Bukit Besar',
+          cluster: 'Bukit Besar',
+          schedule: '21:00 WIB',
+          weightKg: 19.23,
+          detail: 'Sisa adonan roti, kulit buah, & ampas kopi terpilah (Bio-Bin 20L)',
+          status: 'Scheduled for 21:00',
+          facility: 'Kompos & Eco-Enzyme UIN',
+          method: 'Pupuk Kompos Organik'
+        },
+        {
+          id: 'CYC-202',
+          merchant: 'Warung Kampus UIN Raden Fatah',
+          cluster: 'Kampus UIN Raden Fatah',
+          schedule: '21:30 WIB',
+          weightKg: 14.50,
+          detail: 'Sisa sayuran dapur & nasi tak layak konsumsi bebas plastik',
+          status: 'Menunggu Armada',
+          facility: 'Budidaya Maggot BSF Bukit Besar',
+          method: 'Pakan Maggot BSF'
+        }
+      ]
+    };
+
+    // --- HELPER FORMAT RUPIAH & TOAST ---
+    function formatRp(num) {
+      return 'Rp' + Number(num).toLocaleString('id-ID');
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-red-700 text-white border-red-400'
+        : 'bg-[#283F2D] text-white border-[#A3B18A]';
+      el.className = `${bgClass} border px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all duration-300 pointer-events-auto`;
+      el.innerHTML = `
+        <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0 ${type === 'error' ? 'text-red-200' : 'text-amber-300'}"></i>
+        <span>${msg}</span>
+      `;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3500);
+    }
+
+    // --- LOGIKA FITUR AI 1: AI DEMAND & STOCK FORECASTING ---
+    function calculateAiForecast() {
+      const { dayType, weather, campusSeason } = state.aiForecast;
+      // Baseline produksi harian rata-rata mitra bakery Palembang
+      let basePortions = 100;
+      let adjustment = 0;
+      let reasons = [];
+
+      if (dayType === 'Akhir Pekan') {
+        adjustment += 18;
+        reasons.push('permintaan akhir pekan lebih tinggi (+18%)');
+      } else {
+        adjustment -= 4;
+        reasons.push('lalu lintas normal hari kerja (-4%)');
+      }
+
+      if (weather === 'Hujan') {
+        adjustment -= 16;
+        reasons.push('cuaca hujan menurunkan kunjungan langsung (-16%)');
+      } else {
+        adjustment += 5;
+        reasons.push('cuaca cerah mendukung pickup sore (+5%)');
+      }
+
+      if (campusSeason === 'Musim Ujian') {
+        adjustment += 10;
+        reasons.push('musim ujian meningkatkan pesanan mahasiswa (+10%)');
+      } else if (campusSeason === 'Libur Kampus') {
+        adjustment -= 22;
+        reasons.push('libur kampus mengurangi keramaian Bukit Besar/UIN (-22%)');
+      }
+
+      const recommendedPortions = Math.max(50, Math.round(basePortions * (1 + adjustment / 100)));
+      const recommendedKg = (recommendedPortions * 0.45).toFixed(1);
+      const diffPct = recommendedPortions - basePortions;
+      // Estimasi modal yang dihemat jika mencegah overproduction dibanding produksi rata-rata 100 porsi
+      const savedCapital = Math.max(120000, Math.abs(diffPct) * 18500 + (weather === 'Hujan' ? 65000 : 0));
+      // Confidence score berbasis kombinasi faktor
+      let confidence = 92;
+      if (weather === 'Hujan') confidence -= 3;
+      if (campusSeason === 'Musim Ujian') confidence += 2;
+      if (campusSeason === 'Libur Kampus') confidence -= 1;
+
+      return {
+        recommendedPortions,
+        recommendedKg,
+        diffPct,
+        savedCapital,
+        confidence,
+        summaryReason: reasons.join(', ')
+      };
+    }
+
+    function updateForecastParam(key, value) {
+      state.aiForecast[key] = value;
+      renderApp();
+    }
+
+    // --- NAVIGASI ROLE & TAB ---
+    function switchRole(role) {
+      state.activeRole = role;
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.remove('bg-resq-cream', 'text-resq-forest', 'shadow-sm');
+        btn.classList.add('text-emerald-100/80');
+      });
+      const activeBtn = document.getElementById(`role-btn-${role}`);
+      activeBtn.classList.remove('text-emerald-100/80');
+      activeBtn.classList.add('bg-resq-cream', 'text-resq-forest', 'shadow-sm');
+      renderApp();
+    }
+
+    function setConsumerTab(tab) {
+      state.consumerSubTab = tab;
+      renderApp();
+    }
+
+    function setMerchantTab(tab) {
+      state.merchantSubTab = tab;
+      renderApp();
+    }
+
+    function setRecyclerTab(tab) {
+      state.recyclerSubTab = tab;
+      renderApp();
+    }
+
+    // --- RENDER UTAMA ---
+    function renderApp() {
+      document.getElementById('header-points').textContent = state.resqPoints;
+      const viewport = document.getElementById('app-viewport');
+      const bottomNav = document.getElementById('bottom-nav');
+
+      if (state.activeRole === 'consumer') {
+        viewport.innerHTML = renderConsumerView();
+        bottomNav.innerHTML = `
+          <button onclick="setConsumerTab('explore')" class="flex flex-col items-center gap-0.5 text-[11px] font-bold cursor-pointer ${state.consumerSubTab === 'explore' ? 'text-resq-forest' : 'text-slate-400'}">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span>Beranda</span>
+          </button>
+          <button onclick="setConsumerTab('orders')" class="relative flex flex-col items-center gap-0.5 text-[11px] font-bold cursor-pointer ${state.consumerSubTab === 'orders' ? 'text-resq-forest' : 'text-slate-400'}">
+            <i data-lucide="ticket" class="w-5 h-5"></i>
+            <span>Pesanan Saya</span>
+            <span class="absolute -top-1 -right-2 bg-resq-terracotta text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center">${state.orders.length}</span>
+          </button>
+          <button onclick="switchRole('merchant')" class="w-11 h-11 -mt-5 rounded-full bg-resq-forest text-white shadow-lg border-4 border-resq-cream flex items-center justify-center cursor-pointer" title="Mode Mitra UMKM">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </button>
+          <button onclick="switchRole('recycler')" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-400 hover:text-resq-forest cursor-pointer">
+            <i data-lucide="recycle" class="w-5 h-5"></i>
+            <span>Dampak</span>
+          </button>
+          <button onclick="openTeamModal()" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-400 hover:text-resq-forest cursor-pointer">
+            <i data-lucide="user" class="w-5 h-5"></i>
+            <span>Profil</span>
+          </button>
+        `;
+      } else if (state.activeRole === 'merchant') {
+        viewport.innerHTML = renderMerchantView();
+        bottomNav.innerHTML = `
+          <button onclick="setMerchantTab('chart')" class="flex flex-col items-center gap-0.5 text-[11px] font-bold cursor-pointer ${state.merchantSubTab === 'chart' ? 'text-resq-forest' : 'text-slate-400'}">
+            <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+            <span>Dashboard</span>
+          </button>
+          <button onclick="setMerchantTab('monitor')" class="flex flex-col items-center gap-0.5 text-[11px] font-bold cursor-pointer ${state.merchantSubTab === 'monitor' ? 'text-resq-forest' : 'text-slate-400'}">
+            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+            <span>Monitor</span>
+          </button>
+          <button onclick="setMerchantTab('input')" class="w-11 h-11 -mt-5 rounded-full bg-resq-forest text-white shadow-lg border-4 border-resq-cream flex items-center justify-center cursor-pointer" title="Input Jalur Ganda">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </button>
+          <button onclick="setMerchantTab('verify')" class="flex flex-col items-center gap-0.5 text-[11px] font-bold cursor-pointer ${state.merchantSubTab === 'verify' ? 'text-resq-forest' : 'text-slate-400'}">
+            <i data-lucide="qr-code" class="w-5 h-5"></i>
+            <span>Scan Pickup</span>
+          </button>
+          <button onclick="openTeamModal()" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-400 hover:text-resq-forest cursor-pointer">
+            <i data-lucide="award" class="w-5 h-5"></i>
+            <span>Mitra</span>
+          </button>
+        `;
+      } else {
+        viewport.innerHTML = renderRecyclerView();
+        bottomNav.innerHTML = `
+          <button onclick="setRecyclerTab('scheduler')" class="flex flex-col items-center gap-0.5 text-[11px] font-bold cursor-pointer ${state.recyclerSubTab === 'scheduler' ? 'text-resq-forest' : 'text-slate-400'}">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+            <span>Penjemputan</span>
+          </button>
+          <button onclick="setRecyclerTab('impact')" class="flex flex-col items-center gap-0.5 text-[11px] font-bold cursor-pointer ${state.recyclerSubTab === 'impact' ? 'text-resq-forest' : 'text-slate-400'}">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+            <span>Impact Tracker</span>
+          </button>
+          <button onclick="switchRole('merchant')" class="w-11 h-11 -mt-5 rounded-full bg-resq-forest text-white shadow-lg border-4 border-resq-cream flex items-center justify-center cursor-pointer" title="Tambah Jadwal">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </button>
+          <button onclick="switchRole('consumer')" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-400 hover:text-resq-forest cursor-pointer">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span>ResQ Save</span>
+          </button>
+          <button onclick="openTeamModal()" class="flex flex-col items-center gap-0.5 text-[11px] font-bold text-slate-400 hover:text-resq-forest cursor-pointer">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            <span>Tim</span>
+          </button>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // VIEW 1: KONSUMEN (RESQ SAVE - FLASH MARKETPLACE)
+    // =========================================================================
+    function renderConsumerView() {
+      if (state.consumerSubTab === 'orders') {
+        return renderConsumerOrders();
+      }
+
+      const filtered = state.products.filter(p => {
+        const matchCluster = state.selectedCluster === 'Semua' || p.cluster === state.selectedCluster;
+        const matchDisc = p.discount >= state.selectedDiscount;
+        const matchSearch = p.title.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
+                            p.merchant.toLowerCase().includes(state.searchQuery.toLowerCase());
+        return matchCluster && matchDisc && matchSearch;
+      });
+
+      const clusters = ['Semua', 'Bukit Besar', 'Demang Lebar Daun', 'Kampus UIN Raden Fatah'];
+
+      return `
+        <!-- Search Bar ala Mockup ResQ Save -->
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            value="${state.searchQuery}"
+            oninput="state.searchQuery = this.value; renderApp();"
+            placeholder="Flash marketplace • Cari roti, pempek, nasi..."
+            class="w-full pl-10 pr-4 py-2.5 bg-[#EAE5DC] border border-stone-300/70 rounded-2xl text-xs font-medium text-slate-800 placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-resq-forest"
+          />
+        </div>
+
+        <!-- Heading Local Surprise Bag -->
+        <div class="flex items-end justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 leading-tight">Local Surprise Bag</h2>
+            <p class="text-[11px] text-stone-500">Food deals near your location • Kota Palembang</p>
+          </div>
+          <select onchange="state.selectedDiscount = Number(this.value); renderApp();" class="bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-resq-forest focus:outline-none">
+            <option value="0" ${state.selectedDiscount === 0 ? 'selected' : ''}>Diskon 20-50%</option>
+            <option value="30" ${state.selectedDiscount === 30 ? 'selected' : ''}>Min. 30% OFF</option>
+            <option value="40" ${state.selectedDiscount === 40 ? 'selected' : ''}>Min. 40% OFF</option>
+            <option value="50" ${state.selectedDiscount === 50 ? 'selected' : ''}>50% OFF</option>
+          </select>
+        </div>
+
+        <!-- Filter Klaster Palembang Horizontal Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          ${clusters.map(c => `
+            <button onclick="state.selectedCluster = '${c}'; renderApp();" class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap transition cursor-pointer ${
+              state.selectedCluster === c
+                ? 'bg-resq-forest text-white shadow-xs'
+                : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-100'
+            }">
+              ${c === 'Semua' ? '📍 Semua Klaster' : c}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Katalog Kartu Surprise Bag -->
+        <div class="space-y-3.5">
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-2xl p-8 text-center border border-stone-200 text-xs text-stone-500">
+              Tidak ada paket makanan surplus yang cocok dengan filter Anda.
+            </div>
+          ` : filtered.map(item => {
+            const finalPrice = Math.round(item.normalPrice * (1 - item.discount / 100));
+            const soldOut = item.stock <= 0;
+
+            return `
+              <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs overflow-hidden transition hover:border-resq-sage ${soldOut ? 'opacity-65' : ''}">
+                <!-- Bagian Atas Kartu -->
+                <div class="p-3.5 flex gap-3.5 items-start">
+                  <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-[#F4F1EA] to-[#E6E0D4] border border-stone-200 flex items-center justify-center text-4xl shrink-0">
+                    ${item.emoji}
+                    <span class="absolute -top-1.5 -left-1.5 bg-resq-terracotta text-white text-[10px] font-extrabold px-2 py-0.5 rounded-lg shadow-xs leading-tight text-center">
+                      ${item.discount}%<br/>OFF
+                    </span>
+                  </div>
+
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-[11px] font-bold text-resq-sage truncate">${item.merchant}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${soldOut ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-resq-forest'} shrink-0">
+                        ${soldOut ? 'Habis' : `Sisa ${item.stock}`}
+                      </span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-900 truncate mt-0.5">${item.title}</h3>
+                    <p class="text-[11px] text-stone-500 mt-0.5 flex items-center gap-2">
+                      <span>${item.cluster} • ${item.distance}</span>
+                      <span class="text-amber-600 font-bold">★ ${item.rating}</span>
+                    </p>
+
+                    <div class="mt-2 flex items-baseline gap-2">
+                      <span class="text-base font-extrabold text-resq-forest">${formatRp(finalPrice)}</span>
+                      <span class="text-[11px] text-stone-400 line-through">${formatRp(item.normalPrice)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Strip Standar Keamanan Pangan BPOM & Pickup Window -->
+                <div class="px-3.5 py-2 bg-[#FAF8F5] border-t border-stone-100 space-y-1">
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="inline-flex items-center gap-1 font-bold text-resq-forest">
+                      <i data-lucide="shield-check" class="w-3.5 h-3.5 text-resq-sage"></i>
+                      Standar BPOM Terkurasi
+                    </span>
+                    <span class="font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md">
+                      Pickup: ${item.pickupWindow}
+                    </span>
+                  </div>
+                  <p class="text-[10px] text-stone-500 line-clamp-1">${item.condition}</p>
+                </div>
+
+                <!-- Tombol Aksi Ganda (Self pickup vs Delivery) -->
+                <div class="p-2.5 bg-white border-t border-stone-100 grid grid-cols-2 gap-2">
+                  <button
+                    ${soldOut ? 'disabled' : ''}
+                    onclick="openCheckoutModal('${item.id}', 'Self-Pickup')"
+                    class="py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer ${
+                      soldOut
+                        ? 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                        : 'bg-[#A98467] hover:bg-[#936F54] text-white shadow-xs'
+                    }">
+                    Self pickup (Gratis)
+                  </button>
+                  <button
+                    ${soldOut ? 'disabled' : ''}
+                    onclick="openCheckoutModal('${item.id}', 'Delivery')"
+                    class="py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer ${
+                      soldOut
+                        ? 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                        : 'bg-resq-forest hover:bg-resq-dark text-white shadow-xs'
+                    }">
+                    Delivery Instan
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderConsumerOrders() {
+      return `
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Tiket & Pesanan Saya</h2>
+            <p class="text-[11px] text-stone-500">Tunjukkan kode pickup kepada kasir mitra UMKM</p>
+          </div>
+          <button onclick="setConsumerTab('explore')" class="text-xs font-bold text-resq-forest underline cursor-pointer">
+            + Cari Lagi
+          </button>
+        </div>
+
+        <div class="space-y-3.5">
+          ${state.orders.map(o => `
+            <div class="bg-white rounded-2xl border border-stone-200 p-4 shadow-xs space-y-3">
+              <div class="flex items-start justify-between gap-2 border-b border-stone-100 pb-3">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-mono font-bold text-stone-400">${o.id}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      o.status === 'Selesai' ? 'bg-emerald-100 text-resq-forest' : 'bg-amber-100 text-amber-800'
+                    }">${o.status}</span>
+                  </div>
+                  <h3 class="text-sm font-extrabold text-slate-900 mt-1">${o.title}</h3>
+                  <p class="text-[11px] text-stone-500">${o.merchant} • <strong>${o.method}</strong></p>
+                  <p class="text-[10px] text-amber-700 font-semibold mt-0.5">Window: ${o.pickupWindow}</p>
+                </div>
+
+                <div class="bg-resq-cream border-2 border-dashed border-resq-forest px-3 py-2 rounded-xl text-center shrink-0">
+                  <span class="text-[9px] uppercase font-bold text-resq-sage block">Kode Pickup</span>
+                  <span class="text-sm font-mono font-extrabold text-resq-forest">${o.pickupCode}</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-stone-500">Total Lunas (QRIS): <strong class="text-slate-900">${formatRp(o.totalPaid)}</strong></span>
+                <span class="text-resq-forest font-bold">Hemat ${formatRp(o.normalPrice - o.paidPrice)}</span>
+              </div>
+
+              ${o.status === 'Selesai' ? (
+                o.rating > 0 ? `
+                  <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200 text-[11px]">
+                    <div class="text-amber-500 font-bold mb-0.5">${'★'.repeat(o.rating)} <span class="text-stone-600 font-normal">Ulasan Anda</span></div>
+                    <p class="text-stone-600 italic">"${o.review}"</p>
+                  </div>
+                ` : `
+                  <div class="bg-emerald-50/70 p-3 rounded-xl border border-emerald-200 space-y-2">
+                    <p class="text-[11px] font-bold text-resq-forest">Pesanan selesai! Beri rating kualitas makanan:</p>
+                    <div class="flex items-center gap-1.5">
+                      ${[1,2,3,4,5].map(star => `
+                        <button onclick="submitOrderReview('${o.id}', ${star})" class="px-2.5 py-1 bg-white border border-stone-300 hover:bg-amber-400 hover:text-white rounded-lg text-xs font-bold cursor-pointer">
+                          ${star}★
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                `
+              ) : `
+                <div class="bg-amber-50/80 border border-amber-200/80 p-2.5 rounded-xl text-[10px] text-amber-900 flex items-center justify-between">
+                  <span>Ingin simulasi kasir memindai kode ini?</span>
+                  <button onclick="switchRole('merchant'); setMerchantTab('verify');" class="font-bold underline text-resq-forest cursor-pointer">
+                    Buka Kasir UMKM →
+                  </button>
+                </div>
+              `}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function submitOrderReview(orderId, stars) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (order) {
+        order.rating = stars;
+        order.review = 'Makanan masih sangat layak, bersih, dan hemat di kantong mahasiswa!';
+        state.resqPoints += 25;
+        showToast(`Terima kasih! Rating ${stars}★ tersimpan (+25 ResQ Points)`);
+        renderApp();
+      }
+    }
+
+    // =========================================================================
+    // MODAL CHECKOUT & SIMULASI QRIS INTERAKTIF
+    // =========================================================================
+    function openCheckoutModal(productId, method) {
+      const item = state.products.find(p => p.id === productId);
+      if (!item || item.stock <= 0) return;
+      state.checkoutItem = item;
+      state.checkoutMethod = method;
+      state.qrisStep = 'review';
+      renderCheckoutModal();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+      state.checkoutItem = null;
+    }
+
+    function renderCheckoutModal() {
+      const item = state.checkoutItem;
+      if (!item) return;
+
+      const discPrice = Math.round(item.normalPrice * (1 - item.discount / 100));
+      const serviceFee = 1500;
+      const deliveryFee = state.checkoutMethod === 'Delivery' ? 5000 : 0;
+      const grandTotal = discPrice + serviceFee + deliveryFee;
+
+      const body = document.getElementById('checkout-modal-body');
+
+      if (state.qrisStep === 'review') {
+        body.innerHTML = `
+          <div class="bg-white p-3.5 rounded-2xl border border-stone-200 flex items-center gap-3">
+            <div class="text-3xl">${item.emoji}</div>
+            <div>
+              <span class="text-[10px] font-bold text-resq-sage">${item.merchant}</span>
+              <h4 class="text-sm font-extrabold text-slate-900">${item.title}</h4>
+              <p class="text-[11px] text-stone-500">Pickup Window: ${item.pickupWindow}</p>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-slate-700 block">Metode Pengambilan:</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="state.checkoutMethod='Self-Pickup'; renderCheckoutModal();" class="p-2.5 rounded-xl border text-left cursor-pointer ${
+                state.checkoutMethod === 'Self-Pickup' ? 'bg-emerald-50 border-resq-forest text-resq-forest' : 'bg-white border-stone-200 text-stone-600'
+              }">
+                <span class="text-xs font-extrabold block">Self-Pickup</span>
+                <span class="text-[10px]">Gratis Ongkir (Ambil di Toko)</span>
+              </button>
+              <button onclick="state.checkoutMethod='Delivery'; renderCheckoutModal();" class="p-2.5 rounded-xl border text-left cursor-pointer ${
+                state.checkoutMethod === 'Delivery' ? 'bg-emerald-50 border-resq-forest text-resq-forest' : 'bg-white border-stone-200 text-stone-600'
+              }">
+                <span class="text-xs font-extrabold block">Delivery Instan</span>
+                <span class="text-[10px]">Kurir Lokal (+Rp5.000)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-2xl border border-stone-200 space-y-1.5 text-xs">
+            <div class="flex justify-between text-stone-400">
+              <span>Harga Normal</span>
+              <span class="line-through">${formatRp(item.normalPrice)}</span>
+            </div>
+            <div class="flex justify-between text-slate-700 font-semibold">
+              <span>Harga Paket (Diskon ${item.discount}%)</span>
+              <span>${formatRp(discPrice)}</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Biaya Layanan Aplikasi ResQ</span>
+              <span>${formatRp(serviceFee)}</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Ongkos Kirim (${state.checkoutMethod})</span>
+              <span>${deliveryFee === 0 ? 'Gratis' : formatRp(deliveryFee)}</span>
+            </div>
+            <div class="border-t border-stone-200 pt-2 flex justify-between text-sm font-extrabold text-resq-forest">
+              <span>Total Bayar</span>
+              <span>${formatRp(grandTotal)}</span>
+            </div>
+          </div>
+
+          <button onclick="state.qrisStep='qris_scan'; renderCheckoutModal();" class="w-full py-3 bg-resq-forest hover:bg-resq-dark text-white font-extrabold text-xs rounded-2xl shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Lanjut ke Pembayaran QRIS (${formatRp(grandTotal)})</span>
+          </button>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 text-center space-y-3">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+              <span class="text-xs font-extrabold tracking-wider text-slate-800">QRIS NASIONAL</span>
+              <span class="text-[10px] font-bold bg-emerald-100 text-resq-forest px-2 py-0.5 rounded-full">NMID: ID1026RESQPLG</span>
+            </div>
+
+            <div>
+              <p class="text-[11px] text-stone-500">Total Pembayaran</p>
+              <p class="text-xl font-extrabold text-resq-forest">${formatRp(grandTotal)}</p>
+            </div>
+
+            <div class="mx-auto w-44 h-44 p-2.5 bg-white border-2 border-resq-forest rounded-2xl shadow-inner flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full fill-slate-900">
+                <path d="M5,5 h25 v25 h-25 z M10,10 v15 h15 v-15 z M14,14 h7 v7 h-7 z" />
+                <path d="M70,5 h25 v25 h-25 z M75,10 v15 h15 v-15 z M79,14 h7 v7 h-7 z" />
+                <path d="M5,70 h25 v25 h-25 z M10,75 v15 h15 v-15 z M14,79 h7 v7 h-7 z" />
+                <rect x="35" y="7" width="5" height="5"/><rect x="45" y="7" width="10" height="5"/><rect x="60" y="7" width="5" height="10"/>
+                <rect x="35" y="17" width="10" height="5"/><rect x="50" y="20" width="5" height="10"/>
+                <rect x="7" y="35" width="10" height="5"/><rect x="22" y="35" width="5" height="10"/><rect x="35" y="35" width="15" height="5"/>
+                <rect x="55" y="35" width="5" height="15"/><rect x="65" y="35" width="10" height="5"/><rect x="82" y="35" width="12" height="5"/>
+                <rect x="10" y="48" width="15" height="5"/><rect x="32" y="48" width="8" height="8"/><rect x="70" y="48" width="15" height="5"/>
+                <rect x="7" y="58" width="8" height="7"/><rect x="20" y="60" width="10" height="5"/><rect x="45" y="58" width="12" height="7"/>
+                <rect x="65" y="60" width="10" height="10"/><rect x="85" y="58" width="10" height="12"/>
+                <rect x="35" y="72" width="10" height="5"/><rect x="50" y="75" width="10" height="5"/><rect x="72" y="75" width="8" height="8"/>
+                <rect x="35" y="85" width="15" height="8"/><rect x="58" y="85" width="12" height="8"/><rect x="78" y="88" width="16" height="6"/>
+                <rect x="41" y="41" width="18" height="18" rx="4" fill="#3A5A40"/>
+                <text x="50" y="53" font-size="8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ResQ</text>
+              </svg>
+            </div>
+
+            <p class="text-[10px] text-stone-500 leading-relaxed">
+              Mendukung GoPay, DANA, OVO, ShopeePay, BCA Mobile, Livin' by Mandiri, & BRImo.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <button onclick="confirmQrisSuccess()" class="w-full py-3 bg-resq-terracotta hover:opacity-95 text-white font-extrabold text-xs rounded-2xl shadow-md transition cursor-pointer flex items-center justify-center gap-2">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>Simulasi Bayar Berhasil</span>
+            </button>
+            <button onclick="state.qrisStep='review'; renderCheckoutModal();" class="w-full py-2 text-xs font-bold text-stone-500 hover:text-slate-800 cursor-pointer">
+              ← Kembali ke Rincian
+            </button>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    function confirmQrisSuccess() {
+      const item = state.checkoutItem;
+      if (!item) return;
+
+      const discPrice = Math.round(item.normalPrice * (1 - item.discount / 100));
+      const serviceFee = 1500;
+      const deliveryFee = state.checkoutMethod === 'Delivery' ? 5000 : 0;
+      const totalPaid = discPrice + serviceFee + deliveryFee;
+      const pickupCode = 'RESQ-' + Math.floor(100 + Math.random() * 899);
+
+      item.stock = Math.max(0, item.stock - 1);
+
+      state.orders.unshift({
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 8999),
+        title: item.title,
+        merchant: item.merchant,
+        normalPrice: item.normalPrice,
+        paidPrice: discPrice,
+        serviceFee,
+        deliveryFee,
+        totalPaid,
+        method: state.checkoutMethod,
+        pickupWindow: item.pickupWindow,
+        pickupCode,
+        status: 'Siap Diambil',
+        weightKg: item.weightKg,
+        rating: 0,
+        review: ''
+      });
+
+      state.resqPoints += 50;
+      closeCheckoutModal();
+      state.consumerSubTab = 'orders';
+      showToast(`Pembayaran QRIS Lunas! Kode Pickup: ${pickupCode} (+50 ResQ Points)`);
+      renderApp();
+    }
+
+    // =========================================================================
+    // VIEW 2: MITRA UMKM (SMART WASTE TRACKING + 2 FITUR AI BARU)
+    // =========================================================================
+    function renderMerchantView() {
+      const totalSurplus = state.dailyStats.reduce((a, b) => a + b.surplusKg, 0).toFixed(1);
+      const totalWaste = state.dailyStats.reduce((a, b) => a + b.wasteKg, 0).toFixed(1);
+      const forecast = calculateAiForecast();
+
+      return `
+        <!-- Header UMKM Dashboard -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">UMKM Dashboard</h2>
+            <p class="text-[11px] text-stone-500">Food Waste • Daily • Local Bakery Bukit Besar</p>
+          </div>
+          <span class="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full">
+            ★ Zero-Waste Merchant
+          </span>
+        </div>
+
+        <!-- Switcher Chart / Monitor / Input / Scan -->
+        <div class="bg-[#EAE5DC] p-1 rounded-2xl grid grid-cols-4 gap-1">
+          <button onclick="setMerchantTab('chart')" class="py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${state.merchantSubTab === 'chart' ? 'bg-resq-forest text-white shadow-xs' : 'text-stone-600'}">Chart</button>
+          <button onclick="setMerchantTab('monitor')" class="py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${state.merchantSubTab === 'monitor' ? 'bg-resq-forest text-white shadow-xs' : 'text-stone-600'}">Monitor</button>
+          <button onclick="setMerchantTab('input')" class="py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${state.merchantSubTab === 'input' ? 'bg-resq-forest text-white shadow-xs' : 'text-stone-600'}">+ Jalur Ganda</button>
+          <button onclick="setMerchantTab('verify')" class="py-1.5 rounded-xl text-[11px] font-bold cursor-pointer ${state.merchantSubTab === 'verify' ? 'bg-resq-forest text-white shadow-xs' : 'text-stone-600'}">Verifikasi</button>
+        </div>
+
+        ${state.merchantSubTab === 'chart' ? `
+          <!-- KARTU GRAFIK DAILY FOOD SURPLUS -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900">Daily food surplus</h3>
+              <span class="text-[10px] font-bold bg-stone-100 border border-stone-200 px-2.5 py-1 rounded-lg text-stone-600">Daily ▾</span>
+            </div>
+
+            <div class="h-44 pt-4 pb-1 px-1 bg-[#FAF8F5] rounded-xl border border-stone-100 flex items-end justify-between gap-2">
+              ${state.dailyStats.map(d => {
+                const maxKg = 22;
+                const hSurplus = Math.min(100, Math.round((d.surplusKg / maxKg) * 100));
+                const hWaste = Math.min(100, Math.round((d.wasteKg / maxKg) * 100));
+                return `
+                  <div class="flex-1 flex flex-col items-center h-full justify-end">
+                    <div class="flex items-end gap-1 h-32 w-full justify-center">
+                      <div style="height: ${hSurplus}%" class="w-2.5 bg-resq-forest rounded-t-sm" title="Surplus: ${d.surplusKg} kg"></div>
+                      <div style="height: ${hWaste}%" class="w-2.5 bg-[#A98467] rounded-t-sm" title="Limbah: ${d.wasteKg} kg"></div>
+                    </div>
+                    <span class="text-[10px] font-bold text-stone-500 mt-1.5">${d.day}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex items-center justify-center gap-4 text-[10px] font-semibold text-stone-600">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-resq-forest inline-block"></span> Surplus Layak (kg)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-[#A98467] inline-block"></span> Limbah Organik (kg)</span>
+            </div>
+          </div>
+
+          <!-- PRODUCTION SUMMARY CARD -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-2">
+            <h3 class="text-sm font-extrabold text-slate-900">Production Summary</h3>
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-stone-100">
+              <span class="flex items-center gap-2 text-stone-600 font-medium">
+                <i data-lucide="package" class="w-4 h-4 text-resq-forest"></i>
+                Food surplus (Sabtu)
+              </span>
+              <strong class="text-slate-900">${state.dailyStats[5].surplusKg.toFixed(1)} kg</strong>
+            </div>
+            <div class="flex items-center justify-between text-xs py-1.5">
+              <span class="flex items-center gap-2 text-stone-600 font-medium">
+                <i data-lucide="wallet" class="w-4 h-4 text-resq-terracotta"></i>
+                Kerugian Diselamatkan
+              </span>
+              <strong class="text-resq-forest">Rp 450.000</strong>
+            </div>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- FITUR AI BARU 1: AI DEMAND & STOCK FORECASTING                  -->
+          <!-- =============================================================== -->
+          <div class="bg-gradient-to-br from-[#283F2D] to-[#3A5A40] text-white rounded-2xl p-4 shadow-md border border-[#588157] space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="inline-flex items-center gap-1 bg-amber-400/20 border border-amber-300/30 text-amber-200 px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i>
+                  <span>AI Demand & Stock Forecasting</span>
+                </div>
+                <h3 class="text-sm font-extrabold mt-1.5">Prediksi Takaran Produksi Esok Hari</h3>
+              </div>
+              <div class="bg-white/10 border border-white/15 px-2.5 py-1 rounded-xl text-center shrink-0">
+                <span class="text-[9px] text-emerald-200 block uppercase font-bold">Akurasi AI</span>
+                <span class="text-xs font-extrabold text-amber-300">${forecast.confidence}%</span>
+              </div>
+            </div>
+
+            <!-- Faktor Kondisi Hari Esok (Interaktif) -->
+            <div class="grid grid-cols-3 gap-2 text-[11px]">
+              <div>
+                <label class="text-[9px] text-emerald-200 font-semibold block mb-1">Jenis Hari</label>
+                <select onchange="updateForecastParam('dayType', this.value)" class="w-full bg-[#1E3122] border border-white/20 text-white rounded-xl px-2 py-1.5 text-[10px] font-bold focus:outline-none">
+                  <option value="Hari Kerja" ${state.aiForecast.dayType === 'Hari Kerja' ? 'selected' : ''}>Hari Kerja</option>
+                  <option value="Akhir Pekan" ${state.aiForecast.dayType === 'Akhir Pekan' ? 'selected' : ''}>Akhir Pekan</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[9px] text-emerald-200 font-semibold block mb-1">Cuaca Palembang</label>
+                <select onchange="updateForecastParam('weather', this.value)" class="w-full bg-[#1E3122] border border-white/20 text-white rounded-xl px-2 py-1.5 text-[10px] font-bold focus:outline-none">
+                  <option value="Cerah" ${state.aiForecast.weather === 'Cerah' ? 'selected' : ''}>Cerah</option>
+                  <option value="Hujan" ${state.aiForecast.weather === 'Hujan' ? 'selected' : ''}>Hujan</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[9px] text-emerald-200 font-semibold block mb-1">Kalender Kampus</label>
+                <select onchange="updateForecastParam('campusSeason', this.value)" class="w-full bg-[#1E3122] border border-white/20 text-white rounded-xl px-2 py-1.5 text-[10px] font-bold focus:outline-none">
+                  <option value="Kuliah Normal" ${state.aiForecast.campusSeason === 'Kuliah Normal' ? 'selected' : ''}>Kuliah Normal</option>
+                  <option value="Musim Ujian" ${state.aiForecast.campusSeason === 'Musim Ujian' ? 'selected' : ''}>Musim Ujian</option>
+                  <option value="Libur Kampus" ${state.aiForecast.campusSeason === 'Libur Kampus' ? 'selected' : ''}>Libur Kampus</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Hasil Prediksi AI -->
+            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-3 grid grid-cols-2 gap-3">
+              <div>
+                <span class="text-[10px] text-emerald-200 block">Takaran Optimal Besok</span>
+                <div class="flex items-baseline gap-1 mt-0.5">
+                  <strong class="text-lg font-extrabold text-white">${forecast.recommendedPortions} Porsi</strong>
+                  <span class="text-[10px] text-emerald-200">(~${forecast.recommendedKg} kg)</span>
+                </div>
+                <span class="text-[10px] font-bold ${forecast.diffPct >= 0 ? 'text-emerald-300' : 'text-amber-300'}">
+                  ${forecast.diffPct >= 0 ? '+' : ''}${forecast.diffPct}% vs normal (100 porsi)
+                </span>
+              </div>
+              <div class="border-l border-white/15 pl-3">
+                <span class="text-[10px] text-emerald-200 block">Estimasi Hemat Modal</span>
+                <strong class="text-base font-extrabold text-amber-300 mt-0.5 block">${formatRp(forecast.savedCapital)}</strong>
+                <span class="text-[10px] text-emerald-100/80">cegah overproduction</span>
+              </div>
+            </div>
+
+            <p class="text-[10px] text-emerald-100/90 leading-relaxed">
+              <strong>Analisis AI:</strong> Rekomendasi disesuaikan berdasarkan ${forecast.summaryReason}.
+            </p>
+          </div>
+        ` : state.merchantSubTab === 'monitor' ? `
+          <!-- TAB MONITOR RINGKASAN MINGGUAN -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">Monitor Inventaris & Komisi (15%)</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-resq-cream p-3 rounded-xl border border-stone-200">
+                <span class="text-[10px] text-stone-500 block">Total Surplus (6 Hari)</span>
+                <strong class="text-base font-extrabold text-resq-forest">${totalSurplus} kg</strong>
+              </div>
+              <div class="bg-resq-cream p-3 rounded-xl border border-stone-200">
+                <span class="text-[10px] text-stone-500 block">Total Limbah Organik</span>
+                <strong class="text-base font-extrabold text-resq-terracotta">${totalWaste} kg</strong>
+              </div>
+            </div>
+            <div class="space-y-2 pt-1">
+              <p class="text-xs font-bold text-slate-700">Stok Aktif di Etalase ResQ Save:</p>
+              ${state.products.slice(0, 2).map(p => `
+                <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 flex justify-between items-center text-xs">
+                  <div>
+                    <p class="font-bold text-slate-800">${p.title}</p>
+                    <p class="text-[10px] text-stone-500">Diskon ${p.discount}% • Net Mitra: ${formatRp(Math.round(p.normalPrice * (1 - p.discount/100) * 0.85))}</p>
+                  </div>
+                  <span class="font-extrabold text-resq-forest">${p.stock} pkt</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : state.merchantSubTab === 'input' ? `
+          <!-- FORM TAMBAH STOK JALUR GANDA + AI DYNAMIC PRICING -->
+          <div class="space-y-4">
+            <!-- JALUR A: LAYAK KONSUMSI -> RESQ SAVE -->
+            <form onsubmit="handleAddSurplusProduct(event)" class="bg-white rounded-2xl p-4 border-2 border-resq-forest/40 shadow-xs space-y-3">
+              <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+                <div>
+                  <span class="text-[10px] font-bold bg-emerald-100 text-resq-forest px-2 py-0.5 rounded-full">Jalur A • Layak Konsumsi</span>
+                  <h3 class="text-sm font-extrabold text-slate-900 mt-1">Tayangkan ke ResQ Save</h3>
+                </div>
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-resq-forest"></i>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Nama Surprise Bag</label>
+                <input id="inp-title" type="text" required placeholder="Contoh: Surprise Bag Croissant & Brownies" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Kategori Produk</label>
+                  <select id="inp-category" onchange="state.aiPricing.category = this.value" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold">
+                    <option value="Bakery & Kue" ${state.aiPricing.category === 'Bakery & Kue' ? 'selected' : ''}>Bakery & Kue</option>
+                    <option value="Makanan Siap Saji" ${state.aiPricing.category === 'Makanan Siap Saji' ? 'selected' : ''}>Makanan Siap Saji</option>
+                    <option value="Buah & Sayur" ${state.aiPricing.category === 'Buah & Sayur' ? 'selected' : ''}>Buah & Sayur</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Jumlah Paket</label>
+                  <input id="inp-stock" type="number" value="4" min="1" max="30" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Harga Normal (Rp)</label>
+                  <input id="inp-price" type="number" value="40000" min="10000" step="1000" oninput="updateNetCalc()" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Pickup Window</label>
+                  <input id="inp-window" type="text" value="20:30 - 22:00 WIB" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs" />
+                </div>
+              </div>
+
+              <!-- =========================================================== -->
+              <!-- FITUR AI BARU 2: AI DYNAMIC PRICING ASSISTANT               -->
+              <!-- =========================================================== -->
+              <div class="bg-gradient-to-br from-[#F4F1EA] to-[#E8E2D5] p-3 rounded-2xl border border-[#A3B18A] space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-resq-forest">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-resq-terracotta"></i>
+                    AI Dynamic Pricing (20%–50%)
+                  </span>
+                  <span class="text-[9px] font-bold bg-resq-forest text-white px-2 py-0.5 rounded-full">Otomatis</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 items-end">
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-600 block mb-1">Sisa Waktu Tutup Toko</label>
+                    <select id="ai-hours-left" onchange="state.aiPricing.hoursLeft = this.value" class="w-full px-2.5 py-1.5 bg-white border border-stone-300 rounded-xl text-[11px] font-bold text-slate-800">
+                      <option value="3+" ${state.aiPricing.hoursLeft === '3+' ? 'selected' : ''}>&gt; 3 jam lagi</option>
+                      <option value="2" ${state.aiPricing.hoursLeft === '2' ? 'selected' : ''}>~2 jam lagi</option>
+                      <option value="1.5" ${state.aiPricing.hoursLeft === '1.5' ? 'selected' : ''}>~1 - 1,5 jam lagi</option>
+                      <option value="0.5" ${state.aiPricing.hoursLeft === '0.5' ? 'selected' : ''}>&lt; 1 jam (Mepet Tutup)</option>
+                    </select>
+                  </div>
+                  <button type="button" onclick="applyAiDynamicPricing()" class="w-full py-1.5 px-2.5 bg-resq-terracotta hover:opacity-95 text-white rounded-xl text-[11px] font-extrabold shadow-xs transition cursor-pointer flex items-center justify-center gap-1">
+                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                    <span>Rekomendasikan Diskon AI</span>
+                  </button>
+                </div>
+
+                <div id="ai-pricing-reason" class="${state.aiPricing.lastReason ? '' : 'hidden'} bg-white/90 border border-emerald-200 p-2 rounded-xl text-[10px] text-slate-700 leading-relaxed">
+                  ${state.aiPricing.lastReason}
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Diskon Terpilih (20%–50%)</label>
+                <select id="inp-discount" onchange="updateNetCalc()" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-xl text-xs font-bold text-amber-900">
+                  <option value="20">20% (Surplus Reguler)</option>
+                  <option value="30">30% (Surplus Menengah)</option>
+                  <option value="40" selected>40% (Surplus Prioritas)</option>
+                  <option value="50">50% (Paket Penyelamatan)</option>
+                </select>
+              </div>
+
+              <!-- Kalkulasi Komisi 15% Otomatis -->
+              <div id="net-calc-box" class="bg-resq-cream p-2.5 rounded-xl border border-stone-200 flex flex-wrap justify-between gap-1 text-[10px]">
+                <span>Harga Jual: <strong class="text-resq-forest">Rp24.000</strong></span>
+                <span>Komisi 15%: <strong class="text-resq-terracotta">Rp3.600</strong></span>
+                <span>Bersih Mitra: <strong class="text-emerald-700">Rp20.400</strong></span>
+              </div>
+
+              <!-- 5 Checklist Wajib Standar Keamanan Pangan BPOM -->
+              <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1.5">
+                <p class="text-[11px] font-bold text-resq-forest">5 Checklist Wajib Keamanan Pangan (BPOM):</p>
+                ${[
+                  'Produk segar & diproduksi hari yang sama',
+                  'Bebas jamur, pembusukan, & bau menyengat',
+                  'Tercantum waktu produksi & batas konsumsi',
+                  'Kemasan food-grade tertutup & tersegel rapi',
+                  'Deskripsi kondisi visual produk jujur'
+                ].map(txt => `
+                  <label class="flex items-center gap-2 text-[10px] text-slate-700 cursor-pointer">
+                    <input type="checkbox" checked class="bpom-chk rounded text-resq-forest" />
+                    <span>${txt}</span>
+                  </label>
+                `).join('')}
+              </div>
+
+              <button type="submit" class="w-full py-2.5 bg-resq-forest hover:bg-resq-dark text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer">
+                Tayangkan ke Etalase Konsumen
+              </button>
+            </form>
+
+            <!-- JALUR B: TAK LAYAK KONSUMSI -> RESQ CYCLE -->
+            <form onsubmit="handleAddCycleWaste(event)" class="bg-white rounded-2xl p-4 border-2 border-resq-terracotta/40 shadow-xs space-y-3">
+              <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+                <div>
+                  <span class="text-[10px] font-bold bg-orange-100 text-resq-terracotta px-2 py-0.5 rounded-full">Jalur B • Limbah Organik</span>
+                  <h3 class="text-sm font-extrabold text-slate-900 mt-1">Jadwalkan Angkut ResQ Cycle</h3>
+                </div>
+                <i data-lucide="recycle" class="w-5 h-5 text-resq-terracotta"></i>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Berat Limbah (kg)</label>
+                  <input id="cyc-weight" type="number" step="0.5" min="1" value="8.5" required class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700 block mb-1">Jam Angkut</label>
+                  <select id="cyc-time" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold">
+                    <option value="21:00 WIB">21:00 WIB</option>
+                    <option value="21:30 WIB">21:30 WIB</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700 block mb-1">Jenis Limbah Terpilah (Bebas Plastik)</label>
+                <input id="cyc-detail" type="text" value="Sisa adonan, kulit buah, & sisa sayur dapur" required class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs" />
+              </div>
+
+              <button type="submit" class="w-full py-2.5 bg-resq-terracotta hover:opacity-95 text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer">
+                Kirim Jadwal ke Mitra Pengolah
+              </button>
+            </form>
+          </div>
+        ` : `
+          <!-- VERIFIKASI KODE PICKUP & PENCAIRAN SALDO MITRA -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-900">Verifikasi Serah Terima Pesanan</h3>
+            <p class="text-[11px] text-stone-500">Masukkan kode pickup dari tiket konsumen untuk mencairkan dana (85% dari harga jual).</p>
+
+            <form onsubmit="handleVerifyCode(event)" class="flex gap-2">
+              <input id="verify-code-inp" type="text" placeholder="RESQ-814" class="flex-1 px-3 py-2 bg-stone-50 border border-stone-300 rounded-xl font-mono text-xs font-bold uppercase" />
+              <button type="submit" class="px-4 py-2 bg-resq-forest text-white text-xs font-bold rounded-xl cursor-pointer">Verifikasi</button>
+            </form>
+
+            <div class="space-y-2 pt-2">
+              <p class="text-[11px] font-bold text-stone-600">Klik cepat kode pesanan aktif untuk simulasi:</p>
+              ${state.orders.map(o => `
+                <div class="p-2.5 rounded-xl bg-resq-cream border border-stone-200 flex items-center justify-between text-xs">
+                  <div>
+                    <button type="button" onclick="document.getElementById('verify-code-inp').value='${o.pickupCode}'" class="font-mono font-extrabold text-resq-forest underline cursor-pointer">${o.pickupCode}</button>
+                    <span class="text-stone-600"> • ${o.title}</span>
+                    <p class="text-[10px] text-stone-500">Bersih Mitra: ${formatRp(Math.round(o.paidPrice * 0.85))}</p>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${o.status === 'Selesai' ? 'bg-emerald-100 text-resq-forest' : 'bg-amber-100 text-amber-800'}">${o.status}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    // --- LOGIKA FITUR AI 2: AI DYNAMIC PRICING ---
+    function applyAiDynamicPricing() {
+      const hoursLeft = document.getElementById('ai-hours-left')?.value || state.aiPricing.hoursLeft;
+      const stock = Number(document.getElementById('inp-stock')?.value || 4);
+      const category = document.getElementById('inp-category')?.value || state.aiPricing.category;
+
+      let score = 0;
+      let reasons = [];
+
+      // Faktor sisa waktu menuju tutup toko
+      if (hoursLeft === '0.5') {
+        score += 3;
+        reasons.push('sisa waktu kurang dari 1 jam (sangat mendesak)');
+      } else if (hoursLeft === '1.5') {
+        score += 2;
+        reasons.push('mendekati jam tutup (~1-1,5 jam lagi)');
+      } else if (hoursLeft === '2') {
+        score += 1;
+        reasons.push('sisa waktu ~2 jam masih cukup ideal');
+      } else {
+        reasons.push('waktu penjualan masih panjang (>3 jam)');
+      }
+
+      // Faktor jumlah stok tersisa
+      if (stock >= 7) {
+        score += 2;
+        reasons.push(`stok masih banyak (${stock} paket)`);
+      } else if (stock >= 4) {
+        score += 1;
+        reasons.push(`stok menengah (${stock} paket)`);
+      } else {
+        reasons.push(`stok terbatas (${stock} paket)`);
+      }
+
+      // Faktor ketahanan kategori produk
+      if (category === 'Makanan Siap Saji') {
+        score += 1;
+        reasons.push('makanan siap saji lebih cepat menurun kualitasnya');
+      } else if (category === 'Bakery & Kue') {
+        reasons.push('roti/bakery diminati sore hari');
+      } else {
+        reasons.push('buah/sayur lebih tahan lama');
+      }
+
+      let recommendedDiscount = 20;
+      if (score >= 4) recommendedDiscount = 50;
+      else if (score === 3) recommendedDiscount = 40;
+      else if (score === 2) recommendedDiscount = 30;
+      else recommendedDiscount = 20;
+
+      const selectDiscount = document.getElementById('inp-discount');
+      if (selectDiscount) {
+        selectDiscount.value = String(recommendedDiscount);
+      }
+
+      const reasonHtml = `<strong>Rekomendasi AI: Diskon ${recommendedDiscount}%</strong> — dipilih karena ${reasons.join(', ')} agar stok terserap optimal sebelum gerai tutup.`;
+      state.aiPricing.lastReason = reasonHtml;
+      state.aiPricing.lastAppliedDiscount = recommendedDiscount;
+
+      const reasonBox = document.getElementById('ai-pricing-reason');
+      if (reasonBox) {
+        reasonBox.innerHTML = reasonHtml;
+        reasonBox.classList.remove('hidden');
+      }
+
+      updateNetCalc();
+      showToast(`AI merekomendasikan diskon optimal ${recommendedDiscount}% untuk ${category}!`);
+    }
+
+    function updateNetCalc() {
+      const price = Number(document.getElementById('inp-price')?.value || 0);
+      const disc = Number(document.getElementById('inp-discount')?.value || 0);
+      const sell = Math.round(price * (1 - disc / 100));
+      const fee = Math.round(sell * 0.15);
+      const net = sell - fee;
+      const box = document.getElementById('net-calc-box');
+      if (box) {
+        box.innerHTML = `
+          <span>Harga Jual: <strong class="text-resq-forest">${formatRp(sell)}</strong></span>
+          <span>Komisi 15%: <strong class="text-resq-terracotta">${formatRp(fee)}</strong></span>
+          <span>Bersih Mitra: <strong class="text-emerald-700">${formatRp(net)}</strong></span>
+        `;
+      }
+    }
+
+    function handleAddSurplusProduct(e) {
+      e.preventDefault();
+      const checks = Array.from(document.querySelectorAll('.bpom-chk'));
+      if (!checks.every(c => c.checked)) {
+        showToast('Wajib mencentang seluruh 5 Standar Keamanan Pangan BPOM!', 'error');
+        return;
+      }
+
+      const title = document.getElementById('inp-title').value;
+      const category = document.getElementById('inp-category')?.value || 'Bakery & Kue';
+      const normalPrice = Number(document.getElementById('inp-price').value);
+      const discount = Number(document.getElementById('inp-discount').value);
+      const stock = Number(document.getElementById('inp-stock').value);
+      const pickupWindow = document.getElementById('inp-window').value;
+
+      const emojiMap = {
+        'Bakery & Kue': '🥐',
+        'Makanan Siap Saji': '🍱',
+        'Buah & Sayur': '🥗'
+      };
+
+      state.products.unshift({
+        id: 'pkg-' + Date.now(),
+        merchant: 'Local Bakery Bukit Besar',
+        cluster: 'Bukit Besar',
+        distance: '0,5 km',
+        title,
+        category,
+        normalPrice,
+        discount,
+        stock,
+        pickupWindow,
+        producedAt: 'Hari ini, Baru diunggah',
+        bestBefore: 'Besok, 09:00 WIB',
+        condition: 'Terkurasi 5 standar BPOM, kemasan food-grade tertutup rapi.',
+        rating: 5.0,
+        weightKg: 0.8,
+        emoji: emojiMap[category] || '🥐'
+      });
+
+      state.dailyStats[5].surplusKg = Number((state.dailyStats[5].surplusKg + stock * 0.8).toFixed(1));
+      showToast(`"${title}" tayang real-time di etalase ResQ Save!`);
+      switchRole('consumer');
+      setConsumerTab('explore');
+    }
+
+    function handleAddCycleWaste(e) {
+      e.preventDefault();
+      const weightKg = Number(document.getElementById('cyc-weight').value);
+      const schedule = document.getElementById('cyc-time').value;
+      const detail = document.getElementById('cyc-detail').value;
+
+      state.cyclePickups.unshift({
+        id: 'CYC-' + Math.floor(300 + Math.random() * 699),
+        merchant: 'Local Bakery Bukit Besar',
+        cluster: 'Bukit Besar',
+        schedule,
+        weightKg,
+        detail,
+        status: 'Scheduled for ' + schedule.replace(' WIB', ''),
+        facility: 'Bank Sampah & Kompos Bukit Besar',
+        method: 'Pupuk Kompos Organik'
+      });
+
+      state.dailyStats[5].wasteKg = Number((state.dailyStats[5].wasteKg + weightKg).toFixed(1));
+      showToast(`Jadwal jemput limbah ${weightKg} kg terkirim ke ResQ Cycle!`);
+      switchRole('recycler');
+    }
+
+    function handleVerifyCode(e) {
+      e.preventDefault();
+      const code = document.getElementById('verify-code-inp').value.trim().toUpperCase();
+      const order = state.orders.find(o => o.pickupCode === code);
+      if (!order) {
+        showToast(`Kode "${code}" tidak ditemukan.`, 'error');
+        return;
+      }
+      if (order.status === 'Selesai') {
+        showToast(`Kode "${code}" sudah diverifikasi sebelumnya.`, 'error');
+        return;
+      }
+      order.status = 'Selesai';
+      const net = Math.round(order.paidPrice * 0.85);
+      showToast(`Serah terima berhasil! Saldo mitra +${formatRp(net)} dicairkan.`);
+      renderApp();
+    }
+
+    // =========================================================================
+    // VIEW 3: MITRA PENGOLAH LIMBAH (RESQ CYCLE & IMPACT TRACKER)
+    // =========================================================================
+    function renderRecyclerView() {
+      const totalWasteCollected = state.cyclePickups.reduce((acc, item) => acc + Number(item.weightKg), 0).toFixed(2);
+      const totalFoodSaved = (412.5 + state.orders.reduce((acc, o) => acc + o.weightKg, 0)).toFixed(1);
+      const co2Reduced = ((Number(totalWasteCollected) + Number(totalFoodSaved)) * 2.5).toFixed(1);
+
+      return `
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 leading-tight">Organic waste pickup scheduler</h2>
+          <p class="text-[11px] text-stone-500">Jaringan Logistik Sirkular Kota Palembang</p>
+        </div>
+
+        ${state.recyclerSubTab === 'scheduler' ? `
+          <div class="grid grid-cols-1 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 text-resq-forest flex items-center justify-center">
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[11px] text-stone-500 block">Pickup Status</span>
+                  <strong class="text-sm font-extrabold text-slate-900">${state.cyclePickups[0]?.status || 'Scheduled for 21:00'}</strong>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-5 h-5 text-stone-400"></i>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs">
+              <span class="text-[11px] text-stone-500 block">Weight of waste collected</span>
+              <div class="flex items-baseline justify-between mt-1">
+                <strong class="text-2xl font-extrabold text-resq-forest">${totalWasteCollected} kg</strong>
+                <span class="text-[11px] font-bold text-resq-terracotta bg-orange-50 px-2.5 py-0.5 rounded-full">Terpilah Bebas Plastik</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peta Rute Visual menuju Fasilitas Eco-Compost Palembang -->
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-2.5">
+            <span class="text-xs font-bold text-slate-800 block">Routings to partner eco-compost facilities</span>
+            <div class="relative bg-[#E6E8DF] rounded-xl p-3.5 border border-stone-300/80 overflow-hidden">
+              <svg viewBox="0 0 300 95" class="w-full h-24">
+                <path d="M0,78 Q120,65 300,82" fill="none" stroke="#93C5FD" stroke-width="10" opacity="0.55" />
+                <path d="M35,30 L135,55 L255,25" fill="none" stroke="#3A5A40" stroke-width="3.5" stroke-dasharray="6,4" />
+                <circle cx="35" cy="30" r="8" fill="#3A5A40" />
+                <text x="35" y="16" font-size="8" font-weight="bold" fill="#1E293B" text-anchor="middle">Bukit Besar</text>
+                <circle cx="135" cy="55" r="8" fill="#588157" />
+                <text x="135" y="42" font-size="8" font-weight="bold" fill="#1E293B" text-anchor="middle">Kampus UIN</text>
+                <circle cx="255" cy="25" r="9" fill="#C86D51" />
+                <text x="255" y="13" font-size="8" font-weight="bold" fill="#7C2D12" text-anchor="middle">Fasilitas Kompos</text>
+              </svg>
+              <div class="flex flex-wrap gap-1.5 mt-1 text-[10px] font-semibold text-slate-700">
+                <span class="bg-white/90 px-2 py-0.5 rounded-md">• Bank Sampah Palembang</span>
+                <span class="bg-white/90 px-2 py-0.5 rounded-md">• Maggot BSF Bukit Besar</span>
+                <span class="bg-white/90 px-2 py-0.5 rounded-md">• Eco-Enzyme UIN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Daftar Penjemputan & Konversi</h3>
+            ${state.cyclePickups.map(req => `
+              <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-3">
+                <div class="flex justify-between items-start gap-2">
+                  <div>
+                    <span class="text-[10px] font-mono font-bold text-stone-400">${req.id} • ${req.schedule}</span>
+                    <h4 class="text-sm font-extrabold text-slate-900">${req.merchant}</h4>
+                    <p class="text-[11px] text-stone-500 mt-0.5">${req.detail}</p>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    req.status === 'Selesai Diolah' ? 'bg-emerald-100 text-resq-forest' : 'bg-amber-100 text-amber-800'
+                  }">${req.status}</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1 border-t border-stone-100">
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-500 block mb-1">Timbangan Aktual (kg)</label>
+                    <input type="number" step="0.1" value="${req.weightKg}" onchange="updateCycleWeight('${req.id}', this.value)" class="w-full px-2.5 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs font-extrabold text-resq-forest" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] font-bold text-stone-500 block mb-1">Konversi Sirkular</label>
+                    <select onchange="updateCycleMethod('${req.id}', this.value)" class="w-full px-2 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-[11px] font-bold">
+                      <option value="Pupuk Kompos Organik" ${req.method === 'Pupuk Kompos Organik' ? 'selected' : ''}>Pupuk Kompos</option>
+                      <option value="Pakan Maggot BSF" ${req.method === 'Pakan Maggot BSF' ? 'selected' : ''}>Pakan Maggot BSF</option>
+                      <option value="Cairan Eco-Enzyme" ${req.method === 'Cairan Eco-Enzyme' ? 'selected' : ''}>Eco-Enzyme</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button onclick="advanceCycleStatus('${req.id}')" class="w-full py-2 bg-resq-forest hover:bg-resq-dark text-white font-bold text-xs rounded-xl transition cursor-pointer">
+                  ${req.status === 'Selesai Diolah' ? '✓ Selesai Dikonversi Menjadi ' + req.method : 'Konfirmasi Penjemputan & Pengolahan'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <div class="bg-resq-forest text-white rounded-2xl p-4 shadow-md space-y-3">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-amber-300">Impact Tracker • SDGs 12.3</span>
+            <h3 class="text-base font-extrabold">Dampak Kolektif Ekosistem ResQ</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                <span class="text-[10px] text-emerald-200 block">Pangan Diselamatkan</span>
+                <strong class="text-lg font-extrabold">${totalFoodSaved} kg</strong>
+              </div>
+              <div class="bg-white/10 p-3 rounded-xl border border-white/15">
+                <span class="text-[10px] text-emerald-200 block">Limbah Didaur Ulang</span>
+                <strong class="text-lg font-extrabold text-amber-300">${totalWasteCollected} kg</strong>
+              </div>
+              <div class="bg-white/10 p-3 rounded-xl border border-white/15 col-span-2">
+                <span class="text-[10px] text-emerald-200 block">Emisi Gas Metana / CO₂e Dicegah dari TPA</span>
+                <strong class="text-lg font-extrabold text-emerald-300">${co2Reduced} kg CO₂e</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs space-y-2.5 text-xs">
+            <h4 class="font-extrabold text-slate-900">Tim Jagoan Neon • Pendiri ResQ</h4>
+            <p class="text-[11px] text-stone-500">Inovasi Ekonomi Sirkular Pangan Kota Palembang:</p>
+            <div class="space-y-1.5">
+              <div class="p-2.5 rounded-xl bg-resq-cream flex justify-between font-bold">
+                <span>M. Rehan</span><span class="text-resq-forest">CEO</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-resq-cream flex justify-between font-bold">
+                <span>Nafila Fahira Iresqa</span><span class="text-resq-sage">COO</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-resq-cream flex justify-between font-bold">
+                <span>Felly Maidha Antamasi</span><span class="text-resq-terracotta">CFMO</span>
+              </div>
+            </div>
+            <p class="text-center font-extrabold text-resq-forest pt-1">#SaveFoodSaveMoneySaveEarth</p>
+          </div>
+        `}
+      `;
+    }
+
+    function updateCycleWeight(id, val) {
+      const req = state.cyclePickups.find(r => r.id === id);
+      if (req && Number(val) > 0) {
+        req.weightKg = Number(val);
+        showToast(`Berat timbangan ${id} diperbarui menjadi ${req.weightKg} kg`);
+        renderApp();
+      }
+    }
+
+    function updateCycleMethod(id, method) {
+      const req = state.cyclePickups.find(r => r.id === id);
+      if (req) {
+        req.method = method;
+        showToast(`Metode konversi ${id} diubah ke ${method}`);
+        renderApp();
+      }
+    }
+
+    function advanceCycleStatus(id) {
+      const req = state.cyclePickups.find(r => r.id === id);
+      if (!req) return;
+      if (req.status !== 'Selesai Diolah') {
+        req.status = 'Selesai Diolah';
+        showToast(`${req.weightKg} kg limbah ${req.merchant} selesai dikonversi menjadi ${req.method}!`);
+        renderApp();
+      }
+    }
+
+    function openTeamModal() {
+      document.getElementById('team-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeTeamModal() {
+      document.getElementById('team-modal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
